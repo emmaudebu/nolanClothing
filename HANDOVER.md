@@ -32,14 +32,14 @@ This guide is for the NolaSharon Clothing team. It explains the everyday jobs yo
 
 **Edit prices, photos or descriptions:** **Products → All Products** → click the product → change → **Update**.
 
-**Size guides:** go to **Products → Categories → Edit** and fill in **Size chart** with your own measurements in inches: the first line is the column names (e.g. `Size, Bust, Waist, Hips`), then one line per size (e.g. `S, 34, 28, 37`). Every product in that category then shows a **Size guide** link, with an inches/centimetres switch. A product that fits differently can have its own chart (Product data → **Inventory** tab). With no chart, the link is hidden.
+**Size guides:** go to **Products → Categories → Edit** and fill in **Size chart** with your own measurements in inches: the first line is the column names (e.g. `Size, Bust, Waist, Hips`), then one line per size (e.g. `S, 34, 28, 37`). Every product in that category then shows a **Size guide** link, with an inches/centimetres switch. A product that fits differently can have its own chart (Product data → **Inventory** tab). Until a category has a chart, its products' **Size guide** shows how to measure and an **Ask on WhatsApp** button (or Contact us) so customers can get help choosing.
 
 **Bags and shoes:**
 - Put bags in the **Bags** category and shoes in **Shoes** (you can also tick **Women** or **Men** for shoes so they show there too).
 - **Shoes** use the **Shoe size** attribute (not Size): in the Attributes tab add **Colour** and **Shoe size**, tick **Used for variations**, then generate variations as usual. Customers pick a shoe size from buttons, and the shop has a **Shoe size** filter.
 - **Bags** usually only need **Colour** (one variation per colour, each with its own stock).
 - Fill in **Dimensions** (e.g. width × height × depth, strap drop) for bags and **Features** (e.g. strap, closure, compartments, heel height, sole) in the General tab; they show under "Details" when filled.
-- **Shoe size guide:** add a size chart to the **Shoes** category (Products → Categories → Shoes → Size chart), e.g. `EU size, UK, Foot length` then one line per size. Without a chart the Size guide link is hidden.
+- **Shoe size guide:** add a size chart to the **Shoes** category (Products → Categories → Shoes → Size chart), e.g. `EU size, UK, Foot length` then one line per size. Until then, footwear shows a built-in **standard shoe size chart** (EU 35–46 with UK, US women's, US men's and foot length in cm and inches, noting that fit varies by brand), with the customer's chosen size highlighted. Your own chart replaces it as soon as you add one.
 - The shoe sizes set up so far (EU 36–45) are a starting point: add or remove them in **Products → Attributes → Shoe size → Configure terms** to match what you stock.
 
 **Sizes and colours:**

@@ -426,8 +426,41 @@ function nolasharon_size_chart( $product ) {
 	}
 	if ( $chart ) {
 		$chart['category'] = $category instanceof WP_Term ? $category->name : '';
+	} elseif ( array_key_exists( 'pa_shoe-size', $product->get_attributes() ) ) {
+		$chart = nolasharon_universal_shoe_chart();
 	}
 	return $chart;
+}
+
+/**
+ * Standard shoe size conversion for footwear without a chart of its own (a category or
+ * product chart still wins). Decision (2026-12-20, Ifeanyi): a universal chart rather than
+ * none; the note says fit varies by brand. Sizes are not measurements, so there is no
+ * inch/cm switch: foot length is given in both.
+ *
+ * @return array { headers, rows, category, fixed, note }
+ */
+function nolasharon_universal_shoe_chart() {
+	return array(
+		'headers'  => array( __( 'EU', 'nolasharon' ), __( 'UK', 'nolasharon' ), __( 'US women', 'nolasharon' ), __( 'US men', 'nolasharon' ), __( 'Foot (cm)', 'nolasharon' ), __( 'Foot (in)', 'nolasharon' ) ),
+		'rows'     => array(
+			array( '35', '2.5', '5', '3.5', '22.0', '8.7' ),
+			array( '36', '3.5', '6', '4.5', '22.9', '9.0' ),
+			array( '37', '4', '6.5', '5', '23.5', '9.3' ),
+			array( '38', '5', '7.5', '6', '24.1', '9.5' ),
+			array( '39', '6', '8.5', '7', '24.8', '9.8' ),
+			array( '40', '6.5', '9', '7.5', '25.4', '10.0' ),
+			array( '41', '7.5', '10', '8.5', '26.0', '10.2' ),
+			array( '42', '8', '10.5', '9', '26.7', '10.5' ),
+			array( '43', '9', '11.5', '10', '27.3', '10.7' ),
+			array( '44', '9.5', '12', '10.5', '27.9', '11.0' ),
+			array( '45', '10.5', '13', '11.5', '28.6', '11.3' ),
+			array( '46', '11.5', '14', '12.5', '29.2', '11.5' ),
+		),
+		'category' => '',
+		'fixed'    => true,
+		'note'     => __( 'A standard conversion. Fit can vary slightly between brands and styles, so if you are between sizes, ask us before you order.', 'nolasharon' ),
+	);
 }
 
 /**
