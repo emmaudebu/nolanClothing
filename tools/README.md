@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/stone-net-top.csv` adds the Stone Net Top (Women, Silver and Gold, sizes S–XL at ₦40,000, SKU ST-01; after importing, set the **Silver** swatch colour in **Products → Attributes → Colour → Configure terms → Silver**, e.g. `#C0C0C0`).
+
 `tools/products/corporate-tops.csv` adds the seven corporate tops (Women → Corporate Tops, sizes 8, 10, 12, 14 at ₦25,000, SKUs CT-01 to CT-07). Its photos are in `tools/products/corporate-tops/` and the CSV loads them from this public repo on GitHub, so push before importing.
 
 1. In wp-admin go to **Products → Import**, choose the CSV and click **Continue**.
