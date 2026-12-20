@@ -39,7 +39,7 @@ This guide is for the NolaSharon Clothing team. It explains the everyday jobs yo
 - **Shoes** use the **Shoe size** attribute (not Size): in the Attributes tab add **Colour** and **Shoe size**, tick **Used for variations**, then generate variations as usual. Customers pick a shoe size from buttons, and the shop has a **Shoe size** filter.
 - **Bags** usually only need **Colour** (one variation per colour, each with its own stock).
 - Fill in **Dimensions** (e.g. width × height × depth, strap drop) for bags and **Features** (e.g. strap, closure, compartments, heel height, sole) in the General tab; they show under "Details" when filled.
-- **Shoe size guide:** add a size chart to the **Shoes** category (Products → Categories → Shoes → Size chart), e.g. `EU size, UK, Foot length` then one line per size. Until then, shoes' Size guide explains how to measure foot length and offers help on WhatsApp.
+- **Shoe size guide:** add a size chart to the **Shoes** category (Products → Categories → Shoes → Size chart), e.g. `EU size, UK, Foot length` then one line per size. Until then, footwear shows a built-in **standard shoe size chart** (EU 35–46 with UK, US women's, US men's and foot length in cm and inches, noting that fit varies by brand), with the customer's chosen size highlighted. Your own chart replaces it as soon as you add one.
 - The shoe sizes set up so far (EU 36–45) are a starting point: add or remove them in **Products → Attributes → Shoe size → Configure terms** to match what you stock.
 
 **Sizes and colours:**
