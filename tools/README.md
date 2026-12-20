@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/two-piece-sets.csv` adds seventeen two-piece sets (Women → Two-Piece Sets, top and trousers or top and skirt, sizes S–XL, ₦65,000, SKUs TS-01 to TS-17).
+
 `tools/products/denim-set.csv` adds the Denim Stone Two-Piece Set (Women → Two-Piece Sets, denim vest top and long skirt, sizes S–XL, ₦50,000, SKU DS-01).
 
 `tools/products/tops.csv` adds eleven women's tops (Women → Tops, sizes S–XL, ₦20,000, SKUs TP-01 to TP-11). Three designs come in several colours (Sequin Heart Tee: Green, Red; 3D Flower Appliqué Tee: Blue, Orange, Red; Gold Sequin Wings Tee: Pink, Red, Black), each with its own photo. After importing, set any new swatch colours in **Products → Attributes → Colour → Configure terms**: Green `#1E9E5A`, Red `#E02424`, Blue `#2346C8`, Pink `#F4A6C0` (and Orange `#F28C38` if it is new).
