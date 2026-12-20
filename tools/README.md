@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/organza-short-dress.csv` adds the Organza Short Dress with Tape (Women, one size, ₦60,000, SKU OD-01).
+
 `tools/products/short-casual-dresses.csv` adds twelve short casual dresses (Women → Short Casual Dresses, sizes S–XL at ₦50,000, SKUs CD-01 to CD-12; one duplicate photo from the client's folder left out).
 
 `tools/products/organza-tops.csv` adds the Organza Top (Women, Orange, Mint Green, Hot Pink and Blush Pink, one size, ₦25,000, SKU OT-01) and the Green Polka-Dot Bow Blouse (Women, one size, ₦25,000, SKU PD-01). After importing, set the four new swatch colours in **Products → Attributes → Colour → Configure terms**: Orange `#F28C38`, Mint Green `#A8D8B9`, Hot Pink `#E8388A`, Blush Pink `#F4C2D0`.
