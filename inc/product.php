@@ -174,6 +174,18 @@ function nolasharon_stock_status( $product ) {
 }
 
 /**
+ * An option asked for in the page address, e.g. "?attribute_pa_colour=gold" from a colour
+ * tapped on a product card, so the product page opens on that colour.
+ *
+ * @param string $name Field name, e.g. "attribute_pa_colour".
+ * @return string Option value, or "".
+ */
+function nolasharon_requested_option( $name ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preselection.
+	return isset( $_GET[ $name ] ) ? sanitize_title( wp_unslash( $_GET[ $name ] ) ) : '';
+}
+
+/**
  * Options for the buy form: each variation attribute with its choices, colour first, then size.
  *
  * @param WC_Product_Variable $product Variable product.
