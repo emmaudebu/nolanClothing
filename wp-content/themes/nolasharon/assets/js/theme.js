@@ -177,7 +177,7 @@
 		dialog.querySelectorAll( 'tr[data-size]' ).forEach( function ( row ) {
 			row.classList.toggle( 'is-chosen', row.getAttribute( 'data-size' ) === size );
 		} );
-		if ( units.hidden ) {
+		if ( units && units.hidden ) {
 			units.hidden = false;
 			units.addEventListener( 'click', function ( e ) {
 				var btn = e.target.closest( '[data-unit]' );
