@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/long-dresses.csv` adds nine long dresses (Women → Long Dresses, one size, ₦55,000, SKUs LD-01 to LD-09).
+
 `tools/products/organza-short-dress.csv` adds the Organza Short Dress with Tape (Women, one size, ₦60,000, SKU OD-01).
 
 `tools/products/short-casual-dresses.csv` adds twelve short casual dresses (Women → Short Casual Dresses, sizes S–XL at ₦50,000, SKUs CD-01 to CD-12; one duplicate photo from the client's folder left out).
