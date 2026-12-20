@@ -148,6 +148,13 @@
 				track.scrollTo( { left: at * track.clientWidth, behavior: ui.reduced ? 'auto' : 'smooth' } );
 			}
 		} );
+
+		// An option chosen before this script ran (e.g. the colour picked on a product card):
+		// ask the form to announce it again so the gallery shows its photo.
+		var buyForm = document.getElementById( 'ns-form' );
+		if ( buyForm && buyForm.querySelector( 'input:checked' ) ) {
+			buyForm.dispatchEvent( new Event( 'change' ) );
+		}
 	}
 
 	/* Accordions: "+" turns to "×"; Description starts open. ----------------- */
