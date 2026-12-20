@@ -15,3 +15,17 @@ rm -rf ns-tmp
 ```
 
 Never run the content/product seeds on the live site. `seed-client-policies.php`, `seed-policy-drafts.php` and `seed-delivery-fees.php` are written so they can be run there too (`wp eval-file`). Delete every `[SAMPLE]` product and the "Sample" category before launch.
+
+## Product imports (live site)
+
+`tools/products/organza-tops.csv` adds the Organza Top (Women, Orange, Mint Green, Hot Pink and Blush Pink, one size, ₦25,000, SKU OT-01) and the Green Polka-Dot Bow Blouse (Women, one size, ₦25,000, SKU PD-01). After importing, set the four new swatch colours in **Products → Attributes → Colour → Configure terms**: Orange `#F28C38`, Mint Green `#A8D8B9`, Hot Pink `#E8388A`, Blush Pink `#F4C2D0`.
+
+`tools/products/stone-net-top.csv` adds the Stone Net Top (Women, Silver and Gold, sizes S–XL at ₦40,000, SKU ST-01; after importing, set the **Silver** swatch colour in **Products → Attributes → Colour → Configure terms → Silver**, e.g. `#C0C0C0`).
+
+`tools/products/corporate-tops.csv` adds the seven corporate tops (Women → Corporate Tops, sizes 8, 10, 12, 14 at ₦25,000, SKUs CT-01 to CT-07). Its photos are in `tools/products/corporate-tops/` and the CSV loads them from this public repo on GitHub, so push before importing.
+
+1. In wp-admin go to **Products → Import**, choose the CSV and click **Continue**.
+2. Leave the column mapping as it is, click **Run the importer** and wait for "Import complete".
+3. Go to **Products → Attributes → Size → Configure terms** and drag **8** above **10** if the sizes show out of order (new sizes have no position yet).
+
+Running it again updates the same products (matched by SKU) instead of duplicating them, as long as "Update existing products" is ticked.

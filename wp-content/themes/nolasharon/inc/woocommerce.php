@@ -354,6 +354,36 @@ function nolasharon_product_colours( $product ) {
 }
 
 /**
+ * Each colour's photo on a variable product (colour slug => attachment ID): the first option
+ * in that colour that has its own photo, else the main photo. Empty when colours are not chosen
+ * per option or no option has a photo of its own.
+ *
+ * @param WC_Product $product Product.
+ * @return int[]
+ */
+function nolasharon_colour_images( $product ) {
+	if ( ! $product->is_type( 'variable' ) || ! array_key_exists( 'pa_colour', $product->get_variation_attributes() ) ) {
+		return array();
+	}
+	$images = array();
+	$own    = false;
+	foreach ( $product->get_children() as $child_id ) {
+		$variation = wc_get_product( $child_id );
+		$slug      = $variation ? (string) $variation->get_attribute( 'pa_colour' ) : '';
+		$slug      = $slug ? sanitize_title( $slug ) : '';
+		if ( ! $slug || isset( $images[ $slug ] ) && $images[ $slug ] !== (int) $product->get_image_id() ) {
+			continue;
+		}
+		$image = (int) $variation->get_image_id();
+		if ( $image && $image !== (int) $product->get_image_id() ) {
+			$own = true;
+		}
+		$images[ $slug ] = $image ? $image : (int) $product->get_image_id();
+	}
+	return $own ? array_filter( $images ) : array();
+}
+
+/**
  * Product image, or the bundled placeholder illustration named in `_nolasharon_placeholder`.
  *
  * @param WC_Product $product Product.
@@ -421,6 +451,7 @@ function nolasharon_product_card( $product, $class = '' ) {
 	$category = nolasharon_primary_category( $product );
 	$second   = array_slice( $product->get_gallery_image_ids(), 0, 1 );
 	$colours  = nolasharon_product_colours( $product );
+	$photos   = $colours ? nolasharon_colour_images( $product ) : array();
 	$badges   = nolasharon_product_badges( $product );
 	?>
 	<article class="pcard<?php echo $soldout ? ' is-soldout' : ''; ?><?php echo $class ? ' ' . esc_attr( $class ) : ''; ?>">
@@ -459,7 +490,20 @@ function nolasharon_product_card( $product, $class = '' ) {
 				<span class="pcard__dots">
 					<span class="screen-reader-text"><?php echo esc_html( sprintf( /* translators: %s: colour names. */ __( 'Colours: %s', 'nolasharon' ), implode( ', ', wp_list_pluck( $colours, 'name' ) ) ) ); ?></span>
 					<?php foreach ( array_slice( $colours, 0, 5 ) as $colour ) : ?>
-						<span class="pcard__dot" title="<?php echo esc_attr( $colour['name'] ); ?>" style="--swatch: <?php echo esc_attr( $colour['hex'] ? $colour['hex'] : '#cccccc' ); ?>" aria-hidden="true"></span>
+						<?php $swatch = '--swatch: ' . ( $colour['hex'] ? $colour['hex'] : '#cccccc' ); ?>
+						<?php if ( isset( $photos[ $colour['slug'] ] ) ) : ?>
+							<?php // A colour with its own photo: tapping it shows that photo on the card. ?>
+							<button class="pcard__swatch" type="button" aria-pressed="false" data-card-swatch
+								data-colour="<?php echo esc_attr( $colour['slug'] ); ?>"
+								data-src="<?php echo esc_url( wp_get_attachment_image_url( $photos[ $colour['slug'] ], 'woocommerce_thumbnail' ) ); ?>"
+								data-srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $photos[ $colour['slug'] ], 'woocommerce_thumbnail' ) ); ?>"
+								<?php /* translators: %s: colour name. */ ?>
+								aria-label="<?php echo esc_attr( sprintf( __( 'Show in %s', 'nolasharon' ), $colour['name'] ) ); ?>">
+								<span class="pcard__dot" title="<?php echo esc_attr( $colour['name'] ); ?>" style="<?php echo esc_attr( $swatch ); ?>"></span>
+							</button>
+						<?php else : ?>
+							<span class="pcard__dot" title="<?php echo esc_attr( $colour['name'] ); ?>" style="<?php echo esc_attr( $swatch ); ?>" aria-hidden="true"></span>
+						<?php endif; ?>
 					<?php endforeach; ?>
 					<?php if ( count( $colours ) > 5 ) : ?>
 						<span class="pcard__more" aria-hidden="true">+<?php echo esc_html( count( $colours ) - 5 ); ?></span>

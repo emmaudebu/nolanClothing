@@ -4,7 +4,7 @@ Theme URI: https://amplecr8tive.com/
 Author: Ifeanyi Chukwu
 Author URI: https://www.linkedin.com/in/ifeanyiudebu/
 Description: Elegant, mobile-first WooCommerce theme for NolaSharon Clothing, a Lagos fashion house: collections, quick view, wishlist, store pickup with branch locations, order tracking and a coming soon mode. Built by Ample Agency.
-Version: 0.15.10
+Version: 0.15.11
 Requires at least: 6.5
 Requires PHP: 8.0
 Text Domain: nolasharon
@@ -6677,6 +6677,42 @@ button {
 	border-radius: 50%;
 	background: var(--swatch);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* A colour with its own photo: a button with a comfortable tap area around the small dot. */
+.pcard__swatch {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	margin: -7px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+}
+
+.pcard__swatch .pcard__dot {
+	transition: box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.pcard__swatch:hover .pcard__dot {
+	transform: scale(1.15);
+}
+
+.pcard__swatch[aria-pressed="true"] .pcard__dot {
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 0 2px #ffffff, 0 0 0 3.5px var(--text);
+}
+
+.pcard__swatch:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+
+/* Once a colour is picked, keep its photo on screen instead of the hover photo. */
+.pcard.is-swatched .pcard__alt {
+	opacity: 0 !important;
 }
 
 .pcard__more {

@@ -45,6 +45,7 @@ This guide is for the NolaSharon Clothing team. It explains the everyday jobs yo
 **Sizes and colours:**
 - To add a new size or colour, go to **Products → Attributes → Configure terms**.
 - Each colour has a **Swatch colour** picker. This is the colour circle customers tap.
+- **A photo per colour:** in the product's **Variations** tab, open each option and set its **image** to the photo of that colour. Customers then see that photo when they tap the colour on the product page, in Quick View and on the colour dots under the product in the shop (tapping a dot there also opens the product on that colour).
 - Sizes show in the order you drag them into on that screen.
 
 **Stock and sold-out items:**

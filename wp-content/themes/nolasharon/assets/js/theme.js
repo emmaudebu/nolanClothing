@@ -508,6 +508,34 @@
 
 	document.querySelectorAll( '.pbuy__form' ).forEach( initBuyForm );
 
+	// Product cards: a colour dot with its own photo shows that photo, and the card's links
+	// open the product page on that colour.
+	document.addEventListener( 'click', function ( e ) {
+		var dot = e.target.closest( '[data-card-swatch]' );
+		if ( ! dot ) {
+			return;
+		}
+		var card = dot.closest( '.pcard' );
+		var img = card.querySelector( '.pcard__img img:not(.pcard__alt)' );
+		if ( img ) {
+			img.src = dot.getAttribute( 'data-src' );
+			if ( dot.getAttribute( 'data-srcset' ) ) {
+				img.setAttribute( 'srcset', dot.getAttribute( 'data-srcset' ) );
+			} else {
+				img.removeAttribute( 'srcset' );
+			}
+		}
+		card.classList.add( 'is-swatched' );
+		card.querySelectorAll( '[data-card-swatch]' ).forEach( function ( other ) {
+			other.setAttribute( 'aria-pressed', other === dot ? 'true' : 'false' );
+		} );
+		card.querySelectorAll( 'a.pcard__img, a.pcard__name, a.pcard__cta' ).forEach( function ( link ) {
+			var url = new URL( link.href, window.location.href );
+			url.searchParams.set( 'attribute_pa_colour', dot.getAttribute( 'data-colour' ) );
+			link.href = url.toString();
+		} );
+	} );
+
 	// Sticky Add to Cart bar on phones, shown once the main button scrolls out of view.
 	var sticky = document.querySelector( '[data-sticky-buy]' );
 	var stickyForm = document.getElementById( 'ns-form' );
@@ -705,11 +733,37 @@
 					var buyForm = qvBody.querySelector( '.pbuy__form' );
 					if ( buyForm ) {
 						initBuyForm( buyForm );
+						// Open on the colour already picked on the card.
+						var picked = btn.closest( '.pcard' ) && btn.closest( '.pcard' ).querySelector( '[data-card-swatch][aria-pressed="true"]' );
+						var input = picked && buyForm.querySelector( 'input[name="attribute_pa_colour"][value="' + picked.getAttribute( 'data-colour' ) + '"]' );
+						if ( input && ! input.checked ) {
+							input.click();
+						}
 					}
 				} )
 				.catch( function ( err ) {
 					qvMessage( err.message || quickView.getAttribute( 'data-error' ) );
 				} );
+		} );
+
+		// The quick view's photo follows the chosen colour (back to the main photo when none).
+		quickView.addEventListener( 'ns:selection', function ( e ) {
+			var img = quickView.querySelector( '.qv__thumb img' );
+			if ( ! img ) {
+				return;
+			}
+			if ( ! img.hasAttribute( 'data-original' ) ) {
+				img.setAttribute( 'data-original', img.getAttribute( 'src' ) );
+				img.setAttribute( 'data-original-srcset', img.getAttribute( 'srcset' ) || '' );
+			}
+			var image = e.detail.image;
+			var srcset = image ? '' : img.getAttribute( 'data-original-srcset' );
+			img.src = image ? image.thumb || image.src : img.getAttribute( 'data-original' );
+			if ( srcset ) {
+				img.setAttribute( 'srcset', srcset );
+			} else {
+				img.removeAttribute( 'srcset' );
+			}
 		} );
 
 		// Clear the content once the closing animation has finished, unless it was reopened.

@@ -58,7 +58,7 @@ $nolasharon_wa       = nolasharon_whatsapp_url( '__NS_WA__' );
 			<div class="<?php echo $nolasharon_group['is_colour'] ? 'swatch-grid' : 'size-grid'; ?>">
 				<?php foreach ( $nolasharon_group['options'] as $nolasharon_opt ) : ?>
 					<label class="<?php echo $nolasharon_group['is_colour'] ? 'swatch-opt' : 'size-opt'; ?>">
-						<input type="radio" name="<?php echo esc_attr( $nolasharon_group['name'] ); ?>" value="<?php echo esc_attr( $nolasharon_opt['value'] ); ?>" data-label="<?php echo esc_attr( $nolasharon_opt['label'] ); ?>"<?php checked( 1 === count( $nolasharon_group['options'] ) ); ?>>
+						<input type="radio" name="<?php echo esc_attr( $nolasharon_group['name'] ); ?>" value="<?php echo esc_attr( $nolasharon_opt['value'] ); ?>" data-label="<?php echo esc_attr( $nolasharon_opt['label'] ); ?>"<?php checked( 1 === count( $nolasharon_group['options'] ) || ( ! $nolasharon_quick && nolasharon_requested_option( $nolasharon_group['name'] ) === $nolasharon_opt['value'] ) ); ?>>
 						<?php if ( $nolasharon_group['is_colour'] ) : ?>
 							<span class="swatch-opt__ring" aria-hidden="true"><span class="swatch-opt__dot" style="--swatch: <?php echo esc_attr( $nolasharon_opt['hex'] ? $nolasharon_opt['hex'] : '#cccccc' ); ?>"></span></span>
 							<span class="screen-reader-text"><?php echo esc_html( $nolasharon_opt['label'] ); ?></span>
