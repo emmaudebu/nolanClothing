@@ -24,6 +24,7 @@ $nolasharon_vars     = $nolasharon_variable ? nolasharon_buy_variations( $nolash
 $nolasharon_stock    = nolasharon_stock_status( $nolasharon_product );
 $nolasharon_max      = $nolasharon_product->get_max_purchase_quantity();
 $nolasharon_chart    = nolasharon_size_chart( $nolasharon_product );
+$nolasharon_sizes    = current( wp_list_filter( $nolasharon_groups, array( 'is_size' => true ) ) );
 $nolasharon_last     = $nolasharon_groups ? end( $nolasharon_groups ) : null;
 $nolasharon_prompt   = $nolasharon_last ? sprintf( /* translators: %s: e.g. "size". */ __( 'Select a %s to see availability', 'nolasharon' ), strtolower( $nolasharon_last['label'] ) ) : '';
 /* translators: %s: product details for the message, e.g. "Adire Wrap Dress (Indigo, size M)". */
@@ -47,7 +48,7 @@ $nolasharon_wa       = nolasharon_whatsapp_url( '__NS_WA__' );
 				<span class="pbuy__label" id="<?php echo esc_attr( $nolasharon_gid ); ?>">
 					<?php echo esc_html( $nolasharon_group['label'] ); ?>: <span class="pbuy__chosen" data-chosen data-empty="<?php echo esc_attr( sprintf( /* translators: %s: e.g. "size". */ __( 'Select a %s', 'nolasharon' ), $nolasharon_lower ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: e.g. "size". */ __( 'Select a %s', 'nolasharon' ), $nolasharon_lower ) ); ?></span>
 				</span>
-				<?php if ( $nolasharon_group['is_size'] && $nolasharon_chart ) : ?>
+				<?php if ( $nolasharon_group['is_size'] ) : ?>
 					<button class="pbuy__guide" type="button" data-open-dialog="<?php echo esc_attr( $nolasharon_pre ); ?>-size-guide">
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>
 						<?php esc_html_e( 'Size guide', 'nolasharon' ); ?>
@@ -123,13 +124,16 @@ $nolasharon_wa       = nolasharon_whatsapp_url( '__NS_WA__' );
 	<?php do_action( 'woocommerce_after_add_to_cart_button' ); ?>
 
 	<?php
-	if ( $nolasharon_chart ) {
+	// Every product with sizes gets the guide: the chart once one is entered, how to measure until then.
+	if ( $nolasharon_sizes ) {
 		get_template_part(
 			'template-parts/size-guide-modal',
 			null,
 			array(
-				'chart' => $nolasharon_chart,
-				'id'    => $nolasharon_pre . '-size-guide',
+				'chart'   => $nolasharon_chart,
+				'kind'    => 'attribute_pa_shoe-size' === $nolasharon_sizes['name'] ? 'shoe' : 'clothing',
+				'product' => $nolasharon_product->get_name(),
+				'id'      => $nolasharon_pre . '-size-guide',
 			)
 		);
 	}
