@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/tops.csv` adds eleven women's tops (Women → Tops, sizes S–XL, ₦20,000, SKUs TP-01 to TP-11). Three designs come in several colours (Sequin Heart Tee: Green, Red; 3D Flower Appliqué Tee: Blue, Orange, Red; Gold Sequin Wings Tee: Pink, Red, Black), each with its own photo. After importing, set any new swatch colours in **Products → Attributes → Colour → Configure terms**: Green `#1E9E5A`, Red `#E02424`, Blue `#2346C8`, Pink `#F4A6C0` (and Orange `#F28C38` if it is new).
+
 `tools/products/jeans.csv` adds six women's jeans (Women → Jeans, waist sizes 26–34, ₦40,000, SKUs JN-01 to JN-06).
 
 `tools/products/long-dresses.csv` adds nine long dresses (Women → Long Dresses, one size, ₦55,000, SKUs LD-01 to LD-09).
