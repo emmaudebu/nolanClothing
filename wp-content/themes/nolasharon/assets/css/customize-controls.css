@@ -122,3 +122,49 @@
 	background: #2271b1;
 	color: #fff;
 }
+
+/* Homepage sections: drag to reorder, tick to show. */
+.ns-sections__list {
+	margin: 8px 0 0;
+}
+
+.ns-sections__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px;
+	padding: 8px 6px 8px 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	cursor: grab;
+}
+
+.ns-sections__item.is-hidden {
+	background: #f6f7f7;
+	color: #787c82;
+}
+
+.ns-sections__item.is-dragging {
+	opacity: 0.5;
+}
+
+.ns-sections__handle {
+	color: #8c8f94;
+}
+
+.ns-sections__item label {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.ns-sections__move {
+	display: flex;
+}
+
+.ns-sections__move .button-link {
+	color: #50575e;
+}
