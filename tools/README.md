@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/pink-flower-set.csv` adds the Pink Flower Sequin Jeans Two-Piece Set (Women → Two-Piece Sets, white tee and flared jeans with sequin flowers, sizes S–XL, ₦80,000, SKU PF-01).
+
 `tools/products/stone-jean-set.csv` adds the Stone Jean Two-Piece Set (Women → Two-Piece Sets, black denim shirt and wide-leg jeans with rhinestones, sizes S–XL, ₦65,000, SKU SJ-01).
 
 `tools/products/two-piece-sets.csv` adds seventeen two-piece sets (Women → Two-Piece Sets, top and trousers or top and skirt, sizes S–XL, ₦65,000, SKUs TS-01 to TS-17).
