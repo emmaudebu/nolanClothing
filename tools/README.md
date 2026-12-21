@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/blue-floral-dress.csv` adds the Blue Floral Beaded Maxi Dress (Women → Long Dresses, one size, ₦45,000, SKU LD-10).
+
 `tools/products/pink-flower-set.csv` adds the Pink Flower Sequin Jeans Two-Piece Set (Women → Two-Piece Sets, white tee and flared jeans with sequin flowers, sizes S–XL, ₦80,000, SKU PF-01).
 
 `tools/products/stone-jean-set.csv` adds the Stone Jean Two-Piece Set (Women → Two-Piece Sets, black denim shirt and wide-leg jeans with rhinestones, sizes S–XL, ₦65,000, SKU SJ-01).
