@@ -1,7 +1,8 @@
 <?php
 /**
- * Custom Customizer controls: an ordered image gallery and an ordered product picker.
- * Both save a comma-separated list of IDs; assets/js/customize-controls.js does the editing.
+ * Custom Customizer controls: an ordered image gallery, an ordered product picker (both save a
+ * comma-separated list of IDs) and the homepage sections list (drag to reorder, tick to show).
+ * assets/js/customize-controls.js does the editing.
  *
  * Loaded from nolasharon_customize_register(), when WP_Customize_Control exists.
  *
@@ -133,6 +134,54 @@ class NolaSharon_Products_Control extends WP_Customize_Control {
 							<span class="ns-pick__name"><?php echo esc_html( $product->get_name() ); ?></span>
 							<b class="ns-pick__n"><?php echo false !== $order ? (int) $order + 1 : ''; ?></b>
 						</label>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+		<?php
+	}
+}
+
+/**
+ * Homepage sections: drag to reorder, tick to show. Saves e.g. "hero,new,-featured,…", where
+ * "-" marks a hidden section (inc/home.php).
+ */
+class NolaSharon_Sections_Control extends WP_Customize_Control {
+
+	/**
+	 * Control type.
+	 *
+	 * @var string
+	 */
+	public $type = 'nolasharon_sections';
+
+	/**
+	 * Render the control.
+	 */
+	public function render_content() {
+		$labels = nolasharon_home_section_labels();
+		?>
+		<div class="ns-sections" data-setting="<?php echo esc_attr( $this->id ); ?>">
+			<span class="customize-control-title"><?php echo esc_html( $this->label ); ?></span>
+			<?php if ( $this->description ) : ?>
+				<span class="description customize-control-description"><?php echo esc_html( $this->description ); ?></span>
+			<?php endif; ?>
+			<ul class="ns-sections__list">
+				<?php foreach ( explode( ',', nolasharon_sanitize_home_sections( $this->value() ) ) as $item ) : ?>
+					<?php
+					$key   = ltrim( $item, '-' );
+					$shown = 0 !== strpos( $item, '-' );
+					?>
+					<li class="ns-sections__item<?php echo $shown ? '' : ' is-hidden'; ?>" draggable="true" data-key="<?php echo esc_attr( $key ); ?>">
+						<span class="ns-sections__handle dashicons dashicons-menu" aria-hidden="true"></span>
+						<label>
+							<input type="checkbox" <?php checked( $shown ); ?>>
+							<span><?php echo esc_html( $labels[ $key ] ); ?></span>
+						</label>
+						<span class="ns-sections__move">
+							<button type="button" class="button-link" data-move="-1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: section name. */ __( 'Move %s up', 'nolasharon' ), $labels[ $key ] ) ); ?>"><span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span></button>
+							<button type="button" class="button-link" data-move="1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: section name. */ __( 'Move %s down', 'nolasharon' ), $labels[ $key ] ) ); ?>"><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button>
+						</span>
 					</li>
 				<?php endforeach; ?>
 			</ul>

@@ -1,7 +1,7 @@
 /**
- * Customizer controls for the homepage hero slideshow: the image gallery (media library,
- * drag to reorder) and the product picker (tick order = play order, with a search box).
- * Both write a comma-separated list of IDs to their setting.
+ * Customizer controls: the hero slideshow's image gallery (media library, drag to reorder) and
+ * product picker (tick order = play order, with a search box), both writing a comma-separated
+ * list of IDs, and the homepage sections list (drag or arrows to reorder, tick to show).
  */
 ( function () {
 	'use strict';
@@ -177,8 +177,72 @@
 		} );
 	}
 
+	// Homepage sections ------------------------------------------------------
+
+	function initSections( root ) {
+		var list = root.querySelector( '.ns-sections__list' );
+		var dragged = null;
+
+		function store() {
+			api( root.dataset.setting, function ( setting ) {
+				setting.set( Array.prototype.map.call( list.children, function ( item ) {
+					return ( item.querySelector( 'input' ).checked ? '' : '-' ) + item.dataset.key;
+				} ).join( ',' ) );
+			} );
+		}
+
+		root.addEventListener( 'change', function ( event ) {
+			var item = event.target.closest( '.ns-sections__item' );
+			item.classList.toggle( 'is-hidden', ! event.target.checked );
+			store();
+		} );
+
+		// Up/down buttons for keyboard and touch users.
+		root.addEventListener( 'click', function ( event ) {
+			var button = event.target.closest( '[data-move]' );
+			if ( ! button ) {
+				return;
+			}
+			var item = button.closest( '.ns-sections__item' );
+			var target = '1' === button.dataset.move ? item.nextElementSibling : item.previousElementSibling;
+			if ( target ) {
+				list.insertBefore( item, '1' === button.dataset.move ? target.nextSibling : target );
+				button.focus();
+				store();
+			}
+		} );
+
+		list.addEventListener( 'dragstart', function ( event ) {
+			dragged = event.target.closest( '.ns-sections__item' );
+			if ( dragged ) {
+				dragged.classList.add( 'is-dragging' );
+				event.dataTransfer.effectAllowed = 'move';
+			}
+		} );
+		list.addEventListener( 'dragover', function ( event ) {
+			var over = event.target.closest( '.ns-sections__item' );
+			event.preventDefault();
+			if ( ! dragged || ! over || over === dragged ) {
+				return;
+			}
+			var box = over.getBoundingClientRect();
+			list.insertBefore( dragged, event.clientY > box.top + box.height / 2 ? over.nextSibling : over );
+		} );
+		list.addEventListener( 'dragend', function () {
+			if ( dragged ) {
+				dragged.classList.remove( 'is-dragging' );
+				dragged = null;
+				store();
+			}
+		} );
+	}
+
 	// Controls are added to the page when their section first opens.
-	var inits = { nolasharon_gallery: [ '.ns-gallery', initGallery ], nolasharon_products: [ '.ns-pick', initPicker ] };
+	var inits = {
+		nolasharon_gallery: [ '.ns-gallery', initGallery ],
+		nolasharon_products: [ '.ns-pick', initPicker ],
+		nolasharon_sections: [ '.ns-sections', initSections ]
+	};
 	api.control.bind( 'add', function ( control ) {
 		var init = inits[ control.params.type ];
 		if ( init ) {

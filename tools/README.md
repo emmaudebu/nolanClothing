@@ -18,6 +18,42 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/rhinestone-jeans-set.csv` adds the Black Tee and Blue Rhinestone Wide-Leg Jeans Set (Women → Two-Piece Sets, sizes S–XL, ₦75,000, SKU TS-19).
+
+`tools/products/rhinestone-swirl-set.csv` adds the Black Rhinestone Swirl Two-Piece Set (Women → Two-Piece Sets, tee and wide-leg trousers, sizes S–XL, ₦80,000, SKU TS-18).
+
+`tools/products/wine-organza-dress.csv` adds the Wine Ruffle-Hem Organza Short Dress (Women, one size, ₦60,000, SKU OD-03).
+
+`tools/products/white-organza-gown.csv` adds the White Organza Ruffle Flare Gown (Women → Long Dresses, one size, ₦80,000, SKU LD-14).
+
+`tools/products/red-velvet-gown.csv` adds the Red Velvet Draped Gown (Women → Long Dresses, one size, ₦70,000, SKU LD-13).
+
+`tools/products/pink-pleated-dress.csv` adds the Pink Pleated Beaded Maxi Dress (Women → Long Dresses, one size, ₦50,000, SKU LD-12).
+
+`tools/products/blue-petal-dress.csv` adds the Blue Petal Appliqué Maxi Dress (Women → Long Dresses, one size, ₦65,000, SKU LD-11).
+
+`tools/products/floral-organza-dress.csv` adds the Floral Organza Ruffle Short Dress (Women, one size, ₦60,000, SKU OD-02).
+
+`tools/products/blue-floral-dress.csv` adds the Blue Floral Beaded Maxi Dress (Women → Long Dresses, one size, ₦45,000, SKU LD-10).
+
+`tools/products/pink-flower-set.csv` adds the Pink Flower Sequin Jeans Two-Piece Set (Women → Two-Piece Sets, white tee and flared jeans with sequin flowers, sizes S–XL, ₦80,000, SKU PF-01).
+
+`tools/products/stone-jean-set.csv` adds the Stone Jean Two-Piece Set (Women → Two-Piece Sets, black denim shirt and wide-leg jeans with rhinestones, sizes S–XL, ₦65,000, SKU SJ-01).
+
+`tools/products/two-piece-sets.csv` adds seventeen two-piece sets (Women → Two-Piece Sets, top and trousers or top and skirt, sizes S–XL, ₦65,000, SKUs TS-01 to TS-17).
+
+`tools/products/denim-set.csv` adds the Denim Stone Two-Piece Set (Women → Two-Piece Sets, denim vest top and long skirt, sizes S–XL, ₦50,000, SKU DS-01).
+
+`tools/products/tops.csv` adds eleven women's tops (Women → Tops, sizes S–XL, ₦20,000, SKUs TP-01 to TP-11). Three designs come in several colours (Sequin Heart Tee: Green, Red; 3D Flower Appliqué Tee: Blue, Orange, Red; Gold Sequin Wings Tee: Pink, Red, Black), each with its own photo. After importing, set any new swatch colours in **Products → Attributes → Colour → Configure terms**: Green `#1E9E5A`, Red `#E02424`, Blue `#2346C8`, Pink `#F4A6C0` (and Orange `#F28C38` if it is new).
+
+`tools/products/jeans.csv` adds six women's jeans (Women → Jeans, waist sizes 26–34, ₦40,000, SKUs JN-01 to JN-06).
+
+`tools/products/long-dresses.csv` adds nine long dresses (Women → Long Dresses, one size, ₦55,000, SKUs LD-01 to LD-09).
+
+`tools/products/organza-short-dress.csv` adds the Organza Short Dress with Tape (Women, one size, ₦60,000, SKU OD-01).
+
+`tools/products/short-casual-dresses.csv` adds twelve short casual dresses (Women → Short Casual Dresses, sizes S–XL at ₦50,000, SKUs CD-01 to CD-12; one duplicate photo from the client's folder left out).
+
 `tools/products/organza-tops.csv` adds the Organza Top (Women, Orange, Mint Green, Hot Pink and Blush Pink, one size, ₦25,000, SKU OT-01) and the Green Polka-Dot Bow Blouse (Women, one size, ₦25,000, SKU PD-01). After importing, set the four new swatch colours in **Products → Attributes → Colour → Configure terms**: Orange `#F28C38`, Mint Green `#A8D8B9`, Hot Pink `#E8388A`, Blush Pink `#F4C2D0`.
 
 `tools/products/stone-net-top.csv` adds the Stone Net Top (Women, Silver and Gold, sizes S–XL at ₦40,000, SKU ST-01; after importing, set the **Silver** swatch colour in **Products → Attributes → Colour → Configure terms → Silver**, e.g. `#C0C0C0`).

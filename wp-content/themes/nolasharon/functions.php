@@ -7,11 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOLASHARON_VERSION', '0.15.11' );
+define( 'NOLASHARON_VERSION', '0.15.13' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/hero.php';
+require get_template_directory() . '/inc/home.php';
 require get_template_directory() . '/inc/woocommerce.php';
 require get_template_directory() . '/inc/product.php';
 require get_template_directory() . '/inc/wishlist.php';
