@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/wine-organza-dress.csv` adds the Wine Ruffle-Hem Organza Short Dress (Women, one size, ₦60,000, SKU OD-03).
+
 `tools/products/white-organza-gown.csv` adds the White Organza Ruffle Flare Gown (Women → Long Dresses, one size, ₦80,000, SKU LD-14).
 
 `tools/products/red-velvet-gown.csv` adds the Red Velvet Draped Gown (Women → Long Dresses, one size, ₦70,000, SKU LD-13).
