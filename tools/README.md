@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+**All at once:** `tools/products/all-products.csv` combines every file below (78 products, 270 size/colour options). Import it with **Update existing products** ticked; products are matched by SKU, so running it again or after any of the single files updates them instead of duplicating them.
+
 `tools/products/rhinestone-jeans-set.csv` adds the Black Tee and Blue Rhinestone Wide-Leg Jeans Set (Women → Two-Piece Sets, sizes S–XL, ₦75,000, SKU TS-19).
 
 `tools/products/rhinestone-swirl-set.csv` adds the Black Rhinestone Swirl Two-Piece Set (Women → Two-Piece Sets, tee and wide-leg trousers, sizes S–XL, ₦80,000, SKU TS-18).
