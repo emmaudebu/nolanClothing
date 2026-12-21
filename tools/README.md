@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/stone-jean-set.csv` adds the Stone Jean Two-Piece Set (Women → Two-Piece Sets, black denim shirt and wide-leg jeans with rhinestones, sizes S–XL, ₦65,000, SKU SJ-01).
+
 `tools/products/two-piece-sets.csv` adds seventeen two-piece sets (Women → Two-Piece Sets, top and trousers or top and skirt, sizes S–XL, ₦65,000, SKUs TS-01 to TS-17).
 
 `tools/products/denim-set.csv` adds the Denim Stone Two-Piece Set (Women → Two-Piece Sets, denim vest top and long skirt, sizes S–XL, ₦50,000, SKU DS-01).
