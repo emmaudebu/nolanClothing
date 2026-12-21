@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/rhinestone-jeans-set.csv` adds the Black Tee and Blue Rhinestone Wide-Leg Jeans Set (Women → Two-Piece Sets, sizes S–XL, ₦75,000, SKU TS-19).
+
 `tools/products/rhinestone-swirl-set.csv` adds the Black Rhinestone Swirl Two-Piece Set (Women → Two-Piece Sets, tee and wide-leg trousers, sizes S–XL, ₦80,000, SKU TS-18).
 
 `tools/products/wine-organza-dress.csv` adds the Wine Ruffle-Hem Organza Short Dress (Women, one size, ₦60,000, SKU OD-03).
