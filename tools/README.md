@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/pink-pleated-dress.csv` adds the Pink Pleated Beaded Maxi Dress (Women → Long Dresses, one size, ₦50,000, SKU LD-12).
+
 `tools/products/blue-petal-dress.csv` adds the Blue Petal Appliqué Maxi Dress (Women → Long Dresses, one size, ₦65,000, SKU LD-11).
 
 `tools/products/floral-organza-dress.csv` adds the Floral Organza Ruffle Short Dress (Women, one size, ₦60,000, SKU OD-02).
