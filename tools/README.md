@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/white-organza-gown.csv` adds the White Organza Ruffle Flare Gown (Women → Long Dresses, one size, ₦80,000, SKU LD-14).
+
 `tools/products/red-velvet-gown.csv` adds the Red Velvet Draped Gown (Women → Long Dresses, one size, ₦70,000, SKU LD-13).
 
 `tools/products/pink-pleated-dress.csv` adds the Pink Pleated Beaded Maxi Dress (Women → Long Dresses, one size, ₦50,000, SKU LD-12).
