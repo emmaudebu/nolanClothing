@@ -18,6 +18,8 @@ Never run the content/product seeds on the live site. `seed-client-policies.php`
 
 ## Product imports (live site)
 
+`tools/products/rhinestone-swirl-set.csv` adds the Black Rhinestone Swirl Two-Piece Set (Women → Two-Piece Sets, tee and wide-leg trousers, sizes S–XL, ₦80,000, SKU TS-18).
+
 `tools/products/wine-organza-dress.csv` adds the Wine Ruffle-Hem Organza Short Dress (Women, one size, ₦60,000, SKU OD-03).
 
 `tools/products/white-organza-gown.csv` adds the White Organza Ruffle Flare Gown (Women → Long Dresses, one size, ₦80,000, SKU LD-14).
