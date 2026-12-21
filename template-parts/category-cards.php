@@ -29,18 +29,24 @@ $nolasharon_sizes   = $nolasharon_layouts[ $nolasharon_count ];
 $nolasharon_tones   = array( 'brand', 'dark', 'sand', 'cream' );
 $nolasharon_tilts   = array( -4, 3, -5, 4 );
 $nolasharon_shop    = nolasharon_collections_url();
+$nolasharon_link    = nolasharon_setting( 'nolasharon_home_cols_link' );
 ?>
 <section class="section ns-cols ns-cols--<?php echo esc_attr( $nolasharon_count ); ?>" aria-labelledby="collections-title">
 	<div class="container">
 		<div class="ns-cols__head">
 			<div>
-				<p class="ns-cols__eyebrow"><?php esc_html_e( 'Shop by category', 'nolasharon' ); ?></p>
-				<h2 class="ns-cols__title" id="collections-title"><?php esc_html_e( 'Shop Our Collection', 'nolasharon' ); ?></h2>
+				<?php if ( nolasharon_setting( 'nolasharon_home_cols_eyebrow' ) ) : ?>
+					<p class="ns-cols__eyebrow"><?php echo esc_html( nolasharon_setting( 'nolasharon_home_cols_eyebrow' ) ); ?></p>
+				<?php endif; ?>
+				<h2 class="ns-cols__title" id="collections-title"><?php echo esc_html( nolasharon_setting( 'nolasharon_home_cols_title' ) ); ?></h2>
 			</div>
 			<div class="ns-cols__aside">
-				<?php // DRAFT: client to approve. ?>
-				<p class="ns-cols__intro"><?php esc_html_e( 'Find your next favourite piece, from everyday essentials to standout looks for every occasion.', 'nolasharon' ); ?></p>
-				<a class="ns-cols__link" href="<?php echo esc_url( $nolasharon_shop ); ?>"><?php esc_html_e( 'Explore Our Collection', 'nolasharon' ); ?> <span aria-hidden="true">→</span></a>
+				<?php if ( nolasharon_setting( 'nolasharon_home_cols_intro' ) ) : ?>
+					<p class="ns-cols__intro"><?php echo esc_html( nolasharon_setting( 'nolasharon_home_cols_intro' ) ); ?></p>
+				<?php endif; ?>
+				<?php if ( $nolasharon_link ) : ?>
+					<a class="ns-cols__link" href="<?php echo esc_url( $nolasharon_shop ); ?>"><?php echo esc_html( $nolasharon_link ); ?> <span aria-hidden="true">→</span></a>
+				<?php endif; ?>
 			</div>
 		</div>
 
@@ -101,6 +107,8 @@ $nolasharon_shop    = nolasharon_collections_url();
 			?>
 		</div>
 
-		<a class="ns-btn ns-btn--ghost ns-btn--block ns-cols__more" href="<?php echo esc_url( $nolasharon_shop ); ?>"><?php esc_html_e( 'Explore Our Collection', 'nolasharon' ); ?></a>
+		<?php if ( $nolasharon_link ) : ?>
+			<a class="ns-btn ns-btn--ghost ns-btn--block ns-cols__more" href="<?php echo esc_url( $nolasharon_shop ); ?>"><?php echo esc_html( $nolasharon_link ); ?></a>
+		<?php endif; ?>
 	</div>
 </section>

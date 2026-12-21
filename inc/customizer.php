@@ -48,7 +48,7 @@ function nolasharon_settings_schema() {
 			),
 		),
 		'nolasharon_hero'         => array(
-			'title'       => __( 'Homepage hero', 'nolasharon' ),
+			'title'       => __( 'Homepage: hero', 'nolasharon' ),
 			'description' => __( 'Choose a design first: the options below change to match it. The pictures play as a slideshow when there is more than one. Sizes are in pixels.', 'nolasharon' ),
 			'fields'      => array(
 				'nolasharon_hero_layout'      => array(
@@ -196,13 +196,78 @@ function nolasharon_settings_schema() {
 				),
 			),
 		),
+		'nolasharon_home_layout'  => array(
+			'title'       => __( 'Homepage: sections on the page', 'nolasharon' ),
+			'description' => __( 'Drag the sections into the order you want and untick any you want to hide. Each section is edited in its own "Homepage:" area below. A section with nothing to show (e.g. no featured products) hides itself.', 'nolasharon' ),
+			'fields'      => array(
+				'nolasharon_home_sections' => array( __( 'Sections, top to bottom', 'nolasharon' ), 'sections', 'nolasharon_sanitize_home_sections', 'hero,collections,new,featured,brand,spotlight,trust', '' ),
+			),
+		),
+		'nolasharon_home_collections' => array(
+			'title'       => __( 'Homepage: Shop Our Collection', 'nolasharon' ),
+			'description' => __( 'Which categories show (up to four), their order, photo and tile colour are set in Products → Categories: tick "Show on homepage" and give each a homepage order.', 'nolasharon' ),
+			'fields'      => array(
+				'nolasharon_home_cols_eyebrow' => array( __( 'Small label above the heading', 'nolasharon' ), 'text', $text, __( 'Shop by category', 'nolasharon' ), __( 'Empty hides it.', 'nolasharon' ) ),
+				'nolasharon_home_cols_title'   => array( __( 'Heading', 'nolasharon' ), 'text', $text, __( 'Shop Our Collection', 'nolasharon' ), '' ),
+				'nolasharon_home_cols_intro'   => array( __( 'Intro text', 'nolasharon' ), 'textarea', $textarea, __( 'Find your next favourite piece, from everyday essentials to standout looks for every occasion.', 'nolasharon' ), __( 'Draft: client to approve. Empty hides it.', 'nolasharon' ) ),
+				'nolasharon_home_cols_link'    => array( __( 'Link text', 'nolasharon' ), 'text', $text, __( 'Explore Our Collection', 'nolasharon' ), __( 'Goes to the Collections page. Empty hides the link and the button.', 'nolasharon' ) ),
+			),
+		),
+		'nolasharon_home_new'     => array(
+			'title'  => __( 'Homepage: New Arrivals', 'nolasharon' ),
+			'fields' => array(
+				'nolasharon_home_new_title'  => array( __( 'Heading', 'nolasharon' ), 'text', $text, __( 'New Arrivals', 'nolasharon' ), '' ),
+				'nolasharon_home_new_count'  => array( __( 'Number of products', 'nolasharon' ), 'number', 'nolasharon_sanitize_count', 8, __( 'The newest products, 1 to 24. Four fill a row on computers, two on phones, so multiples of four look neatest.', 'nolasharon' ), array( 'input_attrs' => array( 'min' => 1, 'max' => 24, 'step' => 1 ) ) ),
+				'nolasharon_home_new_button' => array( __( 'Button text', 'nolasharon' ), 'text', $text, __( 'View New Arrivals', 'nolasharon' ), __( 'Goes to the shop, newest first. Empty hides the button.', 'nolasharon' ) ),
+				'nolasharon_home_new_tint'   => array( __( 'Soft tinted background', 'nolasharon' ), 'checkbox', 'nolasharon_sanitize_checkbox', true, '' ),
+			),
+		),
+		'nolasharon_home_featured' => array(
+			'title'  => __( 'Homepage: Featured Pieces', 'nolasharon' ),
+			'fields' => array(
+				'nolasharon_home_feat_title'    => array( __( 'Heading', 'nolasharon' ), 'text', $text, __( 'Featured Pieces', 'nolasharon' ), __( 'Only call them "Bestsellers" if that is true.', 'nolasharon' ) ),
+				'nolasharon_home_feat_source'   => array(
+					__( 'Products to show', 'nolasharon' ),
+					'select',
+					'nolasharon_sanitize_choice',
+					'featured',
+					'',
+					array(
+						'choices' => array(
+							'featured' => __( 'Featured products (the star in Products)', 'nolasharon' ),
+							'sale'     => __( 'Products on sale', 'nolasharon' ),
+							'newest'   => __( 'Newest products in stock', 'nolasharon' ),
+							'selected' => __( 'Products I choose', 'nolasharon' ),
+						),
+					),
+				),
+				'nolasharon_home_feat_products' => array( __( 'Choose products', 'nolasharon' ), 'products', 'nolasharon_sanitize_ids', '', __( 'Tick products in the order you want them shown.', 'nolasharon' ), array( 'active_callback' => nolasharon_hero_when( array( 'nolasharon_home_feat_source' => array( 'selected' ) ) ) ) ),
+				'nolasharon_home_feat_count'    => array( __( 'Number of products', 'nolasharon' ), 'number', 'nolasharon_sanitize_count', 4, __( '1 to 24.', 'nolasharon' ), array( 'input_attrs' => array( 'min' => 1, 'max' => 24, 'step' => 1 ), 'active_callback' => nolasharon_hero_when( array( 'nolasharon_home_feat_source' => array( 'featured', 'sale', 'newest' ) ) ) ) ),
+				'nolasharon_home_feat_button'   => array( __( 'Button text (optional)', 'nolasharon' ), 'text', $text, '', __( 'e.g. "Shop all". Goes to the shop. Empty hides it.', 'nolasharon' ) ),
+			),
+		),
 		'nolasharon_brand'        => array(
 			'title'  => __( 'Homepage: brand introduction', 'nolasharon' ),
 			'fields' => array(
+				'nolasharon_brand_eyebrow' => array( __( 'Small label above the heading', 'nolasharon' ), 'text', $text, __( 'About NolaSharon', 'nolasharon' ), __( 'Empty hides it.', 'nolasharon' ) ),
 				'nolasharon_brand_title' => array( __( 'Heading', 'nolasharon' ), 'text', $text, __( 'Style and confidence, made easy', 'nolasharon' ), __( 'Draft heading: client to approve.', 'nolasharon' ) ),
 				'nolasharon_brand_text'  => array( __( 'Short brand description', 'nolasharon' ), 'textarea', $textarea, '', __( 'Client-approved copy. Leave empty to hide the section.', 'nolasharon' ) ),
 				'nolasharon_brand_image'   => array( __( 'Photo 1 (large, tilted left)', 'nolasharon' ), 'image', 'absint', 0, '' ),
 				'nolasharon_brand_image_2' => array( __( 'Photo 2 (framed, tilted right)', 'nolasharon' ), 'image', 'absint', 0, '' ),
+				'nolasharon_brand_tile_1'  => array( __( 'Feature line 1 (cart icon)', 'nolasharon' ), 'text', $text, __( 'Shop online, any time', 'nolasharon' ), __( 'Empty hides it.', 'nolasharon' ) ),
+				'nolasharon_brand_tile_2'  => array( __( 'Feature line 2 (store icon)', 'nolasharon' ), 'text', $text, __( 'Visit us in store in Lagos', 'nolasharon' ), __( 'Empty hides it.', 'nolasharon' ) ),
+				'nolasharon_brand_link'    => array( __( 'Link text', 'nolasharon' ), 'text', $text, __( 'Read our story', 'nolasharon' ), __( 'Goes to the About Us page. Empty hides it.', 'nolasharon' ) ),
+			),
+		),
+		'nolasharon_home_spotlight' => array(
+			'title'       => __( 'Homepage: store spotlight', 'nolasharon' ),
+			'description' => __( 'Shown when a branch is marked "New" in Branches. {area} is replaced with that branch\'s area (e.g. Ogudu). Keep the message that the Ikeja stores remain open.', 'nolasharon' ),
+			'fields'      => array(
+				'nolasharon_home_spot_pill'   => array( __( 'Badge', 'nolasharon' ), 'text', $text, __( 'New branch', 'nolasharon' ), __( 'Empty hides it.', 'nolasharon' ) ),
+				'nolasharon_home_spot_title'  => array( __( 'Heading', 'nolasharon' ), 'text', $text, __( 'Now also in {area}', 'nolasharon' ), '' ),
+				'nolasharon_home_spot_text'   => array( __( 'Text', 'nolasharon' ), 'textarea', $textarea, __( 'Our Ikeja stores remain open, and {area} is our newest location. Visit whichever is closest to you.', 'nolasharon' ), __( 'Draft: client to approve. Empty hides it.', 'nolasharon' ) ),
+				'nolasharon_home_spot_button' => array( __( 'Button text', 'nolasharon' ), 'text', $text, __( 'Visit Our Store', 'nolasharon' ), __( 'Goes to Store Locations. Empty hides it.', 'nolasharon' ) ),
+				'nolasharon_home_spot_list'   => array( __( 'List all stores beside it', 'nolasharon' ), 'checkbox', 'nolasharon_sanitize_checkbox', true, '' ),
 			),
 		),
 		'nolasharon_trust'        => array(
@@ -569,6 +634,8 @@ function nolasharon_customize_register( $wp_customize ) {
 				$wp_customize->add_control( new NolaSharon_Gallery_Control( $wp_customize, $id, $args ) );
 			} elseif ( 'products' === $type ) {
 				$wp_customize->add_control( new NolaSharon_Products_Control( $wp_customize, $id, $args ) );
+			} elseif ( 'sections' === $type ) {
+				$wp_customize->add_control( new NolaSharon_Sections_Control( $wp_customize, $id, $args ) );
 			} else {
 				$wp_customize->add_control( $id, array_merge( $args, array( 'type' => $type ) ) );
 			}

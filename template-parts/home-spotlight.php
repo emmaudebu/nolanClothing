@@ -30,14 +30,20 @@ if ( 'opening_soon' === $nolasharon_b['status'] && $nolasharon_b['opening_date']
 				<?php if ( $nolasharon_b['is_draft'] ) : ?>
 					<span class="tag tag--draft"><?php esc_html_e( 'Draft branch: only editors see this section', 'nolasharon' ); ?></span>
 				<?php endif; ?>
-				<span class="hspot__pill"><span aria-hidden="true"></span><?php esc_html_e( 'New branch', 'nolasharon' ); ?></span>
-				<h2 class="hspot__title" id="hspot-title"><?php echo esc_html( sprintf( /* translators: %s: area, e.g. Ogudu. */ __( 'Now also in %s', 'nolasharon' ), $nolasharon_area ) ); ?></h2>
-				<?php // DRAFT: client to approve. Must keep the "Ikeja remains open" meaning. ?>
-				<p class="hspot__text"><?php echo esc_html( sprintf( /* translators: %s: area, e.g. Ogudu. */ __( 'Our Ikeja stores remain open, and %s is our newest location. Visit whichever is closest to you.', 'nolasharon' ), $nolasharon_area ) ); ?></p>
+				<?php if ( nolasharon_setting( 'nolasharon_home_spot_pill' ) ) : ?>
+					<span class="hspot__pill"><span aria-hidden="true"></span><?php echo esc_html( nolasharon_setting( 'nolasharon_home_spot_pill' ) ); ?></span>
+				<?php endif; ?>
+				<h2 class="hspot__title" id="hspot-title"><?php echo esc_html( nolasharon_home_area_text( nolasharon_setting( 'nolasharon_home_spot_title' ), $nolasharon_area ) ); ?></h2>
+				<?php // Must keep the "Ikeja remains open" meaning (brief rule 3). ?>
+				<?php if ( nolasharon_setting( 'nolasharon_home_spot_text' ) ) : ?>
+					<p class="hspot__text"><?php echo esc_html( nolasharon_home_area_text( nolasharon_setting( 'nolasharon_home_spot_text' ), $nolasharon_area ) ); ?></p>
+				<?php endif; ?>
 				<?php if ( $nolasharon_when ) : ?>
 					<p class="hspot__when"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><?php echo esc_html( $nolasharon_when ); ?></p>
 				<?php endif; ?>
-				<a class="hspot__btn" href="<?php echo esc_url( nolasharon_page_url( 'store-locations' ) ); ?>"><?php esc_html_e( 'Visit Our Store', 'nolasharon' ); ?><?php echo nolasharon_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<?php if ( nolasharon_setting( 'nolasharon_home_spot_button' ) ) : ?>
+					<a class="hspot__btn" href="<?php echo esc_url( nolasharon_page_url( 'store-locations' ) ); ?>"><?php echo esc_html( nolasharon_setting( 'nolasharon_home_spot_button' ) ); ?><?php echo nolasharon_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<?php endif; ?>
 			</div>
 			<?php if ( $args['branches'] ) : ?>
 				<ul class="hspot__list" aria-label="<?php esc_attr_e( 'Our stores', 'nolasharon' ); ?>">
