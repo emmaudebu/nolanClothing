@@ -1,8 +1,9 @@
 <?php
 /**
  * Homepage "Shop Our Collection" (STORE-PAGES.md §1, brief §4 D): up to four product
- * categories as a bento grid. Categories, order, tile colour and subtitle come from the
- * product category screens (Products → Categories). On phones the first tile is full width
+ * categories as a bento grid. Categories, order, tile colour, subtitle and photo (else the newest
+ * product's) come from the product category screens (Products → Categories). On phones the
+ * first tile is full width
  * and the rest scroll sideways. "Explore Our Collection" goes to the Collections page.
  *
  * Args: categories (WP_Term[], from nolasharon_home_categories()).
@@ -58,7 +59,7 @@ $nolasharon_link    = nolasharon_setting( 'nolasharon_home_cols_link' );
 				$nolasharon_tone     = get_term_meta( $nolasharon_cat->term_id, 'ns_tile_tone', true );
 				$nolasharon_tone     = isset( nolasharon_tile_tones()[ $nolasharon_tone ] ) ? $nolasharon_tone : $nolasharon_tones[ $nolasharon_i % 4 ];
 				$nolasharon_subtitle = $nolasharon_big ? get_term_meta( $nolasharon_cat->term_id, 'ns_tile_subtitle', true ) : '';
-				$nolasharon_thumb    = (int) get_term_meta( $nolasharon_cat->term_id, 'thumbnail_id', true );
+				$nolasharon_thumb    = nolasharon_category_photo( $nolasharon_cat );
 				$nolasharon_num      = sprintf( '%02d', $nolasharon_i + 1 );
 				$nolasharon_id       = 'ns-col-' . $nolasharon_cat->term_id;
 

@@ -165,6 +165,35 @@ function nolasharon_home_categories() {
 }
 
 /**
+ * Photo for a homepage category tile: the category's thumbnail, else the photo of its
+ * newest product that has one.
+ *
+ * @param WP_Term $term Product category.
+ * @return int Attachment ID, 0 when there is none.
+ */
+function nolasharon_category_photo( $term ) {
+	$thumb = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+	if ( $thumb ) {
+		return $thumb;
+	}
+	$latest = wc_get_products(
+		array(
+			'status'   => 'publish',
+			'limit'    => 5,
+			'orderby'  => 'date',
+			'order'    => 'DESC',
+			'category' => array( $term->slug ),
+		)
+	);
+	foreach ( $latest as $product ) {
+		if ( $product->get_image_id() ) {
+			return (int) $product->get_image_id();
+		}
+	}
+	return 0;
+}
+
+/**
  * Move the old "Show on homepage" flag to ns_home_featured (runs once).
  */
 function nolasharon_migrate_category_meta() {
