@@ -128,28 +128,38 @@ function nolasharon_tile_tones() {
 
 /**
  * Categories for the homepage collection section: those ticked "Show on the homepage" (top
- * level or sub-category, with products), else the top-level ones, ordered by "Homepage order"
- * then name. Up to four.
+ * level or sub-category), else the top-level ones, ordered by "Homepage order" then name. Up
+ * to four. Empty categories are kept (Ifeanyi, 2026-12-22): their tile shows the category
+ * thumbnail and "Coming soon".
  *
  * @return WP_Term[]
  */
 function nolasharon_home_categories() {
+	$args    = array(
+		'taxonomy'   => 'product_cat',
+		'hide_empty' => false,
+		'exclude'    => array_filter( array( (int) get_option( 'default_product_cat' ) ) ),
+	);
 	$flagged = get_terms(
-		array(
-			'taxonomy'   => 'product_cat',
-			'hide_empty' => true,
-			'exclude'    => array_filter( array( (int) get_option( 'default_product_cat' ) ) ),
+		$args + array(
 			'meta_key'   => 'ns_home_featured', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a handful of terms.
 			'meta_value' => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		)
 	);
-	$flagged = is_wp_error( $flagged ) ? array() : array_filter(
-		$flagged,
-		function ( $term ) {
-			return 'sample' !== $term->slug;
-		}
+	$terms   = $flagged && ! is_wp_error( $flagged ) ? $flagged : get_terms(
+		$args + array(
+			'parent'  => 0,
+			'orderby' => 'menu_order',
+		)
 	);
-	$terms   = $flagged ? array_values( $flagged ) : nolasharon_nav_categories();
+	$terms   = is_wp_error( $terms ) ? array() : array_values(
+		array_filter(
+			$terms,
+			function ( $term ) {
+				return 'sample' !== $term->slug;
+			}
+		)
+	);
 	usort(
 		$terms,
 		function ( $a, $b ) {
@@ -235,7 +245,7 @@ function nolasharon_category_home_field( $term ) {
 		'ns_home_featured' => array(
 			__( 'Homepage', 'nolasharon' ),
 			sprintf( '<label><input type="checkbox" name="ns_home_featured" id="ns_home_featured" value="1" %1$s> %2$s</label>', checked( $featured, true, false ), esc_html__( 'Show in "Shop Our Collection" on the homepage', 'nolasharon' ) ),
-			__( 'Up to four categories show, sub-categories included; a ticked category with no products stays hidden. If none are ticked, the top-level categories show.', 'nolasharon' ),
+			__( 'Up to four categories show, sub-categories included. One with no products yet shows its thumbnail and "Coming soon". If none are ticked, the top-level categories show.', 'nolasharon' ),
 		),
 		'ns_home_order'    => array(
 			__( 'Homepage order', 'nolasharon' ),
