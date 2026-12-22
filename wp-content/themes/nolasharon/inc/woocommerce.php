@@ -127,20 +127,29 @@ function nolasharon_tile_tones() {
 }
 
 /**
- * Categories for the homepage collection section: those ticked "Show on the homepage",
- * else the top-level ones, ordered by "Homepage order" then name. Up to four.
+ * Categories for the homepage collection section: those ticked "Show on the homepage" (top
+ * level or sub-category, with products), else the top-level ones, ordered by "Homepage order"
+ * then name. Up to four.
  *
  * @return WP_Term[]
  */
 function nolasharon_home_categories() {
-	$all     = nolasharon_nav_categories();
-	$flagged = array_filter(
-		$all,
+	$flagged = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => true,
+			'exclude'    => array_filter( array( (int) get_option( 'default_product_cat' ) ) ),
+			'meta_key'   => 'ns_home_featured', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a handful of terms.
+			'meta_value' => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		)
+	);
+	$flagged = is_wp_error( $flagged ) ? array() : array_filter(
+		$flagged,
 		function ( $term ) {
-			return '1' === get_term_meta( $term->term_id, 'ns_home_featured', true );
+			return 'sample' !== $term->slug;
 		}
 	);
-	$terms   = $flagged ? array_values( $flagged ) : $all;
+	$terms   = $flagged ? array_values( $flagged ) : nolasharon_nav_categories();
 	usort(
 		$terms,
 		function ( $a, $b ) {
@@ -197,7 +206,7 @@ function nolasharon_category_home_field( $term ) {
 		'ns_home_featured' => array(
 			__( 'Homepage', 'nolasharon' ),
 			sprintf( '<label><input type="checkbox" name="ns_home_featured" id="ns_home_featured" value="1" %1$s> %2$s</label>', checked( $featured, true, false ), esc_html__( 'Show in "Shop Our Collection" on the homepage', 'nolasharon' ) ),
-			__( 'Up to four categories show. If none are ticked, the top-level categories show.', 'nolasharon' ),
+			__( 'Up to four categories show, sub-categories included; a ticked category with no products stays hidden. If none are ticked, the top-level categories show.', 'nolasharon' ),
 		),
 		'ns_home_order'    => array(
 			__( 'Homepage order', 'nolasharon' ),
