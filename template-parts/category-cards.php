@@ -60,6 +60,14 @@ $nolasharon_link    = nolasharon_setting( 'nolasharon_home_cols_link' );
 				$nolasharon_tone     = isset( nolasharon_tile_tones()[ $nolasharon_tone ] ) ? $nolasharon_tone : $nolasharon_tones[ $nolasharon_i % 4 ];
 				$nolasharon_subtitle = $nolasharon_big ? get_term_meta( $nolasharon_cat->term_id, 'ns_tile_subtitle', true ) : '';
 				$nolasharon_thumb    = nolasharon_category_photo( $nolasharon_cat );
+				$nolasharon_soon     = ! wc_get_products(
+					array(
+						'status'   => 'publish',
+						'limit'    => 1,
+						'category' => array( $nolasharon_cat->slug ),
+						'return'   => 'ids',
+					)
+				);
 				$nolasharon_num      = sprintf( '%02d', $nolasharon_i + 1 );
 				$nolasharon_id       = 'ns-col-' . $nolasharon_cat->term_id;
 
@@ -73,6 +81,9 @@ $nolasharon_link    = nolasharon_setting( 'nolasharon_home_cols_link' );
 					<span class="ns-col__text">
 						<span class="ns-col__index" aria-hidden="true"><?php echo esc_html( $nolasharon_num ); ?><?php if ( $nolasharon_big ) : ?><span class="ns-col__index-long"> — <?php esc_html_e( 'Collection', 'nolasharon' ); ?></span><?php endif; ?></span>
 						<span class="ns-col__name" id="<?php echo esc_attr( $nolasharon_id ); ?>"><?php echo esc_html( $nolasharon_cat->name ); ?></span>
+						<?php if ( $nolasharon_soon ) : ?>
+							<span class="ns-col__soon"><?php esc_html_e( 'Coming soon', 'nolasharon' ); ?></span>
+						<?php endif; ?>
 						<?php if ( $nolasharon_subtitle ) : ?>
 							<span class="ns-col__sub" id="<?php echo esc_attr( $nolasharon_id ); ?>-sub"><?php echo esc_html( $nolasharon_subtitle ); ?></span>
 						<?php endif; ?>
