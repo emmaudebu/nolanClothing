@@ -188,7 +188,7 @@ function nolasharon_seed_faqs() {
 	$draft  = '<!-- DRAFT: client to approve -->' . "\n";
 	$faqs   = array(
 		array( 'orders', 'How do I place an order?', $draft . $p( 'Browse the shop, choose your size and colour on the product page, then tap Add to Cart. When you’re ready, open your cart and select Proceed to Checkout. Enter your details, choose how you’d like to receive your order, and pay to complete it.' ), 'Start shopping', nolasharon_shop_url() ),
-		array( 'orders', 'What payment methods do you accept?', $p( '[[CONFIRM: payment methods, e.g. card, bank transfer, USSD]]' ), '', '' ),
+		array( 'orders', 'What payment methods do you accept?', $p( nolasharon_payment_faq_answer() ), '', '' ),
 		array( 'orders', 'Do I need an account to shop?', $draft . $p( 'No. You can check out as a guest. Creating an account lets you see your orders in one place and check out faster next time.' ), 'Create an account', wc_get_page_permalink( 'myaccount' ) ),
 		array( 'orders', 'How do I track my order?', $draft . $p( 'Use our Track your order page with your order number and the email address you used at checkout. If you have an account, you can also see every order in My Account.' ), 'Track your order', nolasharon_page_url( 'track-order' ) ),
 		array( 'delivery', 'Where do you deliver?', $p( '[[CONFIRM: delivery areas]]' ), '', '' ),
@@ -230,6 +230,47 @@ function nolasharon_seed_faqs() {
 }
 add_action( 'after_switch_theme', 'nolasharon_seed_faqs', 20 );
 add_action( 'admin_init', 'nolasharon_seed_faqs' );
+
+/**
+ * The client's payment methods (Ifeanyi, 2026-12-23): card and bank transfer.
+ *
+ * @return string
+ */
+function nolasharon_payment_faq_answer() {
+	return 'You can pay by card or bank transfer. Choose how you’d like to pay at checkout.';
+}
+
+/**
+ * Put the payment answer on sites seeded before it was known (e.g. the live site), once. Only
+ * the [[CONFIRM: …]] placeholder is replaced; an answer already written is kept. Also fills the
+ * trust strip's payment line if it is empty.
+ */
+function nolasharon_payment_faq_once() {
+	if ( get_option( 'nolasharon_payment_faq_v1' ) || ! current_user_can( 'manage_woocommerce' ) ) {
+		return;
+	}
+	update_option( 'nolasharon_payment_faq_v1', gmdate( 'c' ) );
+	$faq = get_posts(
+		array(
+			'post_type'   => 'ns_faq',
+			'title'       => 'What payment methods do you accept?',
+			'post_status' => 'any',
+			'numberposts' => 1,
+		)
+	);
+	if ( $faq && false !== strpos( $faq[0]->post_content, '[[CONFIRM' ) ) {
+		wp_update_post(
+			array(
+				'ID'           => $faq[0]->ID,
+				'post_content' => "<!-- wp:paragraph -->\n<p>" . nolasharon_payment_faq_answer() . "</p>\n<!-- /wp:paragraph -->",
+			)
+		);
+	}
+	if ( '' === trim( (string) get_theme_mod( 'nolasharon_trust_payment', '' ) ) ) {
+		set_theme_mod( 'nolasharon_trust_payment', 'Pay by card or bank transfer' );
+	}
+}
+add_action( 'admin_init', 'nolasharon_payment_faq_once', 30 );
 
 /* Data and schema ------------------------------------------------------------------ */
 
