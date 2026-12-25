@@ -379,6 +379,14 @@ function nolasharon_settings_schema() {
 				'nolasharon_tiktok'     => array( __( 'TikTok URL', 'nolasharon' ), 'url', $url, '', '' ),
 			),
 		),
+		'nolasharon_seo'          => array(
+			'title'  => __( 'Search & sharing (SEO)', 'nolasharon' ),
+			'fields' => array(
+				'nolasharon_seo_home_title' => array( __( 'Homepage title in Google', 'nolasharon' ), 'text', $text, 'NolaSharon Clothing | Fashion Store in Lagos', __( 'Shown as the blue link in search results and on the browser tab. About 50–60 characters.', 'nolasharon' ) ),
+				'nolasharon_seo_home_desc'  => array( __( 'Homepage description in Google', 'nolasharon' ), 'textarea', $textarea, nolasharon_seo_default_home_description(), __( 'The grey text under the link in search results. About 120–160 characters. Other pages have their own "Search description" box when you edit them.', 'nolasharon' ) ),
+				'nolasharon_seo_image'      => array( __( 'Sharing image', 'nolasharon' ), 'image', 'absint', 0, __( 'Shown when a page is shared on WhatsApp, Facebook or X and it has no photo of its own. 1200 × 630 works best. Falls back to the logo.', 'nolasharon' ) ),
+			),
+		),
 		'nolasharon_store'        => array(
 			'title'  => __( 'Shop, delivery & pickup', 'nolasharon' ),
 			'fields' => array(

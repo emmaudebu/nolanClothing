@@ -129,6 +129,13 @@ This guide is for the NolaSharon Clothing team. It explains the everyday jobs yo
 - **Contact Us:** the contact cards, hours and social links come from **Contact & social** in the Customizer and only show when filled in. The form is **Fluent Forms → Contact**: you can change labels or add fields there. Messages are emailed to the business email from the Customizer (or the site admin email if that's empty) and saved under **Fluent Forms → Entries**. Spam protection: a hidden honeypot field is on. For stronger protection, create free Cloudflare Turnstile keys and add them in Fluent Forms’ **Global Settings** (Turnstile), then add the Turnstile field to the form.
 - **Page not found (404):** the photo inside the "0" is set in **Customize → NolaSharon Settings → Page not found (404)**; otherwise your newest product photo is used.
 
+### Google and sharing (SEO)
+
+- **Homepage:** **Appearance → Customize → NolaSharon Settings → Search & sharing (SEO)** sets the homepage title and description that Google shows, and the **Sharing image** used when a page is shared on WhatsApp, Facebook or X and has no photo of its own (1200 × 630 works best; until then the logo is used).
+- **Other pages, products and blog posts:** when you edit one, the **Search description** box on the right is the grey text under the link in Google (about 120–160 characters). The main pages already have one. A product without one uses its short description; a category uses its **Description** (Products → Categories), or a standard line if that's empty. Page titles show as "Page name | NolaSharon Clothing".
+- **Done for you:** the bag, checkout, account, wishlist, order tracking and search results are kept out of Google, and the sitemap at **/wp-sitemap.xml** lists the pages, products and categories. Once the site is live (coming soon off), add the site to **Google Search Console** and submit that sitemap address.
+- If you ever install an SEO plugin (Yoast, Rank Math, All in One SEO or SEOPress), it takes over and the theme's own settings stop being used.
+
 ### Coming soon page
 
 Hide the shop behind an animated "coming soon" page (for example before launch, or during a big update):
