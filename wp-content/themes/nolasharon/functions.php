@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOLASHARON_VERSION', '0.15.17' );
+define( 'NOLASHARON_VERSION', '0.15.19' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -34,6 +34,7 @@ require get_template_directory() . '/inc/patterns.php';
 require get_template_directory() . '/inc/collections.php';
 require get_template_directory() . '/inc/coming-soon.php';
 require get_template_directory() . '/inc/security.php';
+require get_template_directory() . '/inc/seo.php';
 
 /**
  * Theme supports and menus.

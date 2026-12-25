@@ -4,7 +4,7 @@ Theme URI: https://amplecr8tive.com/
 Author: Ifeanyi Chukwu
 Author URI: https://www.linkedin.com/in/ifeanyiudebu/
 Description: Elegant, mobile-first WooCommerce theme for NolaSharon Clothing, a Lagos fashion house: collections, quick view, wishlist, store pickup with branch locations, order tracking and a coming soon mode. Built by Ample Agency.
-Version: 0.15.17
+Version: 0.15.19
 Requires at least: 6.5
 Requires PHP: 8.0
 Text Domain: nolasharon
@@ -28,6 +28,7 @@ WC requires at least: 8.0
 	--hero: #8c6448;
 	--btn-dark: #2b1b12;
 	--sale: #c62828;
+	--price: #8c6448; /* regular prices, apart from names and text */
 	--badge-red: #d93b3b;
 	--badge-grey: #666666;
 	--whatsapp: #1f8f4e;
@@ -6664,6 +6665,7 @@ button {
 	gap: 8px;
 	font-size: 15px;
 	font-weight: 600;
+	color: var(--price);
 }
 
 .pcard__now {
@@ -6748,6 +6750,10 @@ button {
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 4px 10px;
+}
+
+.price-row__current {
+	color: var(--price);
 }
 
 .price-row__sale {
