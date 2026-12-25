@@ -1028,39 +1028,6 @@ add_filter( 'script_loader_tag', 'nolasharon_leaflet_sri', 10, 2 );
 add_filter( 'style_loader_tag', 'nolasharon_leaflet_sri', 10, 2 );
 
 /**
- * Page title and meta description when no SEO plugin handles them (LOCATIONS.md §7).
- *
- * @return bool
- */
-function nolasharon_has_seo_plugin() {
-	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' );
-}
-
-/**
- * "Store Locations | NolaSharon Clothing".
- *
- * @param string $title Title.
- * @return string
- */
-function nolasharon_locations_title( $title ) {
-	if ( nolasharon_is_locations_page() && ! nolasharon_has_seo_plugin() ) {
-		return get_the_title() . ' | ' . get_bloginfo( 'name' );
-	}
-	return $title;
-}
-add_filter( 'pre_get_document_title', 'nolasharon_locations_title' );
-
-/**
- * Meta description (DRAFT: client to approve).
- */
-function nolasharon_locations_meta() {
-	if ( nolasharon_is_locations_page() && ! nolasharon_has_seo_plugin() ) {
-		echo '<meta name="description" content="' . esc_attr__( 'Visit NolaSharon Clothing in Lagos. Find our Ikeja stores and our new Ogudu branch, with addresses, opening hours and directions.', 'nolasharon' ) . '">' . "\n";
-	}
-}
-add_action( 'wp_head', 'nolasharon_locations_meta', 1 );
-
-/**
  * ClothingStore JSON-LD for each published branch with an address (LOCATIONS.md §7).
  *
  * @param array[] $branches Branches.
