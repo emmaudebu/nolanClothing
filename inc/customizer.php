@@ -387,6 +387,13 @@ function nolasharon_settings_schema() {
 				'nolasharon_seo_image'      => array( __( 'Sharing image', 'nolasharon' ), 'image', 'absint', 0, __( 'Shown when a page is shared on WhatsApp, Facebook or X and it has no photo of its own. 1200 × 630 works best. Falls back to the logo.', 'nolasharon' ) ),
 			),
 		),
+		'nolasharon_alerts'       => array(
+			'title'  => __( 'WhatsApp order alerts', 'nolasharon' ),
+			'fields' => array(
+				'nolasharon_alert_phone' => array( __( 'WhatsApp number that gets the alerts (international format, e.g. 2348012345678)', 'nolasharon' ), 'text', $text, '', __( 'A WhatsApp message goes to this number for every new paid or confirmed order. It must be the number you got the CallMeBot key on.', 'nolasharon' ) ),
+				'nolasharon_alert_key'   => array( __( 'CallMeBot API key', 'nolasharon' ), 'text', $text, '', __( 'Free from callmebot.com: send their WhatsApp number the activation message from your phone and they reply with your key. Saving a new number or key sends a test message. Empty switches the alerts off.', 'nolasharon' ) ),
+			),
+		),
 		'nolasharon_store'        => array(
 			'title'  => __( 'Shop, delivery & pickup', 'nolasharon' ),
 			'fields' => array(
