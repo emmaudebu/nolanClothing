@@ -65,6 +65,15 @@ This guide is for the NolaSharon Clothing team. It explains the everyday jobs yo
 - **Refunds:** open the order → **Refund** → enter the amount → refund via the payment gateway (Paystack) or manually.
 - **"Dispatched" and "Ready for pickup" (optional):** once you've agreed how orders are fulfilled, tick **Use "Dispatched" and "Ready for pickup" order statuses** in **Appearance → Customize → NolaSharon Settings → Shop, delivery & pickup**. Staff can then set those statuses on an order, and the customer's order tracker in My Account shows the extra step. Leave it off until the process is confirmed.
 
+### New-order alerts (email and WhatsApp)
+
+- **Email:** every new paid or confirmed order sends a "New order" email to **Nolasharon@yahoo.com**. To change or add addresses (separate them with commas), go to **WooCommerce → Settings → Emails → New order → Recipient(s)**. If the emails don't arrive, check the Yahoo spam folder and mark one as "Not spam".
+- **WhatsApp:** a WhatsApp message with the order number, total, customer, items, delivery or pickup and a link to the order. It is sent through the free **CallMeBot** service, so the order details pass through their servers. To set it up:
+  1. On the phone that should get the alerts, follow the steps at **callmebot.com** (WhatsApp API): save their number in your contacts and send it the activation message they give. They reply with your **API key**.
+  2. In **Appearance → Customize → NolaSharon Settings → WhatsApp order alerts**, enter that phone number (e.g. 2348012345678) and the API key, then **Publish**. A test message is sent straight away; a green or red message in wp-admin tells you whether it worked.
+  3. Each order gets a note saying whether its WhatsApp alert was sent. Clearing the API key switches the alerts off.
+- Unpaid attempts (a customer who leaves at the Paystack step) don't send either alert.
+
 ### Order tracking
 
 - Customers can follow an order on the **Track your order** page (linked in the footer, My Account and order emails) with their order number (e.g. **NS-1042**) and the email used at checkout.
