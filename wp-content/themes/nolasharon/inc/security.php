@@ -2,7 +2,7 @@
 /**
  * Light security hardening (CLAUDE.md §10): don't reveal usernames to visitors (REST user
  * list, ?author= scans, author archives; generic login errors are in inc/account.php), hide
- * the WordPress version, and add a nosniff header. Logged-in users, the block editor and WooCommerce are unaffected.
+ * the WordPress version, and add nosniff and HSTS headers. Logged-in users, the block editor and WooCommerce are unaffected.
  * Server-level protection (firewall, login limiting, backups) still comes from the host and
  * a security plugin.
  *
@@ -65,11 +65,16 @@ remove_action( 'wp_head', 'wp_generator' );
 add_filter( 'the_generator', '__return_empty_string' );
 
 /**
- * Stop browsers guessing file types (protects against some content-sniffing attacks).
+ * Stop browsers guessing file types (protects against some content-sniffing attacks) and,
+ * over HTTPS, tell them to use HTTPS for this site for a year (HSTS). Subdomains are left out
+ * so cPanel or mail addresses without a certificate keep working.
  */
 function nolasharon_security_headers() {
 	if ( ! headers_sent() ) {
 		header( 'X-Content-Type-Options: nosniff' );
+		if ( is_ssl() ) {
+			header( 'Strict-Transport-Security: max-age=31536000' );
+		}
 	}
 }
 add_action( 'send_headers', 'nolasharon_security_headers' );
